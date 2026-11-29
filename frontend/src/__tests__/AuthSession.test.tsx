@@ -66,7 +66,7 @@ test('restores a persisted Officer session without an online verification step',
 test.each([
   ['officer', '/(tabs)/officer-dashboard'],
   ['passenger', '/(tabs)/home'],
-  ['admin', '/(tabs)/home'],
+  ['admin', '/(tabs)/admin'],
   [null, '/login'],
 ])('cold launch routes %s sessions to the correct destination', async (role, destination) => {
   jest.mocked(getAuthSession).mockResolvedValueOnce(role ? session(role) as any : null);
@@ -126,4 +126,13 @@ test('unsubscribes on unmount and ignores a later restoration', async () => {
   screen = undefined;
   expect(mockUnsubscribe).toHaveBeenCalledTimes(1);
   await act(async () => { pending.resolve(session('officer')); });
+});
+
+
+test('Admin navigation hides passenger tabs while preserving Admin and Profile', async () => {
+  jest.mocked(getAuthSession).mockResolvedValueOnce(session('admin') as any);
+  await render(<TabLayout />);
+  for (const name of ['home', 'routes', 'tickets']) expect(JSON.parse(screen!.root.findByProps({ testID: name }).props.children).href).toBeNull();
+  expect(JSON.parse(screen!.root.findByProps({ testID: 'admin' }).props.children).href).toBe('/(tabs)/admin');
+  expect(screen!.root.findByProps({ testID: 'profile' })).toBeDefined();
 });
