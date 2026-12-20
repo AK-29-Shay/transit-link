@@ -10,9 +10,9 @@ The main app provides these shared demo accounts:
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Passenger | `tharukee01@gmail.com` | `password123` |
-| Passenger | `passenger.demo@transitlink.lk` | `password123` |
-| Admin verifier | `admin@transitlink.lk` | `admin123` |
+| Passenger | `passenger@example.com` | `password123` |
+| Passenger | `passenger2@example.com` | `password123` |
+| Admin verifier | `admin@example.com` | `admin123` |
 
 Registration always creates passengers. Passwords are stored as salted bcrypt hashes using Expo Crypto randomness. Session/profile responses contain no password hashes. Server JWTs do not grant local access. Previously registered MongoDB accounts and tickets remain on the server and are not automatically copied into AsyncStorage; register a main app account as needed.
 

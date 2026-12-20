@@ -8,7 +8,7 @@ import { defaultJourneys, validAdministration, validJourney, Administration, Man
 import { storageIsBusy, recoverStorage, registerStorageQueue } from './StorageMaintenance';
 
 export const STORAGE_KEY = '@transitlink_app_v1';
-export const OFFICER_EMAIL = 'officer@transitlink.lk';
+export const OFFICER_EMAIL = 'officer@example.com';
 
 export type UserRole = 'passenger' | 'admin' | 'officer';
 export type NotificationType = 'delay' | 'service' | 'ticket' | 'info' | 'general';
@@ -221,9 +221,9 @@ function seedDatabase(): LocalDatabase {
   // Precomputed cost-10 bcrypt hashes avoid hashing four demo accounts on startup.
   const passengerHash = '$2a$10$eCOP55tIZe9wK98DQZoMoO2ohvgeO1SOJrWBt/q9gmcx24FGozx6y';
   const demos: Array<[string, string, string, string, UserRole, string]> = [
-    ['demo-primary', 'Tharukee Amasha', 'tharukee01@gmail.com', '+94 71 123 4567', 'passenger', passengerHash],
-    ['demo-secondary', 'Kasun Perera', 'passenger.demo@transitlink.lk', '+94 77 555 1212', 'passenger', passengerHash],
-    ['demo-admin', 'TransitLink Admin', 'admin@transitlink.lk', '+94 11 200 3000', 'admin', '$2a$10$/myR7VuZIHU07tDP6eLgW.RZjtAcMn.tYbe.yr2a051YO2g6d8QKO'],
+    ['demo-primary', 'Demo Passenger', 'passenger@example.com', '+94 71 123 4567', 'passenger', passengerHash],
+    ['demo-secondary', 'Second Demo Passenger', 'passenger2@example.com', '+94 77 555 1212', 'passenger', passengerHash],
+    ['demo-admin', 'TransitLink Admin', 'admin@example.com', '+94 11 200 3000', 'admin', '$2a$10$/myR7VuZIHU07tDP6eLgW.RZjtAcMn.tYbe.yr2a051YO2g6d8QKO'],
     ['demo-officer', 'Transport Officer', OFFICER_EMAIL, '', 'officer', '$2a$10$07p03zwqDn2F9PrqVu6evuP5Fyl5MYgcNIyeus0fALMSwutP4mRmq'],
   ];
   const users: StoredUser[] = demos.map(([_id, fullName, email, phone, role, passwordHash]) => ({

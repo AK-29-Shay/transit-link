@@ -131,7 +131,7 @@ test('an old profile read cannot replace the new account or expose its private f
 });
 
 test('Officer profile email cannot be edited through the shared input', async () => {
-  mockAuth.session.user = { ...user, role: 'officer', email: 'officer@transitlink.lk' };
+  mockAuth.session.user = { ...user, role: 'officer', email: 'officer@example.com' };
   jest.mocked(api.getUserProfile).mockResolvedValueOnce({ data: mockAuth.session.user } as any);
   await render(<Profile />);
   await press('Edit Profile');

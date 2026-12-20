@@ -12,8 +12,8 @@ jest.mock('expo-crypto', () => ({
   CryptoDigestAlgorithm: { SHA256: 'SHA256' },
   digestStringAsync: async (_algorithm: string, value: string) => require('crypto').createHash('sha256').update(value).digest('hex'),
 }));
-const admin = () => main.loginUser({ email: 'admin@transitlink.lk', password: 'admin123' });
-const passenger = () => main.loginUser({ email: 'passenger.demo@transitlink.lk', password: 'password123' });
+const admin = () => main.loginUser({ email: 'admin@example.com', password: 'admin123' });
+const passenger = () => main.loginUser({ email: 'passenger2@example.com', password: 'password123' });
 beforeEach(async () => { await AsyncStorage.clear(); });
 async function ticket() {
   const journey = (await loadJourneys()).find(j => j.mode === 'Train')!;
@@ -21,7 +21,7 @@ async function ticket() {
 }
 
 test.each(['passenger', 'officer'])('rejects %s admin reads and mutations at the service boundary', async role => {
-  if (role === 'officer') await main.loginUser({ email: 'officer@transitlink.lk', password: 'OfficerDemo@2026' }); else await passenger();
+  if (role === 'officer') await main.loginUser({ email: 'officer@example.com', password: 'OfficerDemo@2026' }); else await passenger();
   await expect(main.getAdminState()).rejects.toMatchObject({ response: { status: 403 } });
   await expect(loadAdminTickets()).rejects.toMatchObject({ response: { status: 403 } });
   await expect(main.updateManagedUser('demo-primary', { disabled: true })).rejects.toMatchObject({ response: { status: 403 } });
@@ -47,10 +47,10 @@ test('admin can promote/disable/enable other users and disabled users cannot aut
   await admin();
   await main.updateManagedUser('demo-primary', { role: 'admin' });
   await main.updateManagedUser('demo-primary', { disabled: true });
-  await expect(main.loginUser({ email: 'tharukee01@gmail.com', password: 'password123' })).rejects.toMatchObject({ response: { status: 401 } });
+  await expect(main.loginUser({ email: 'passenger@example.com', password: 'password123' })).rejects.toMatchObject({ response: { status: 401 } });
   await main.updateManagedUser('demo-primary', { disabled: false });
   expect((await main.getAdminState()).activities).toHaveLength(3);
-  expect((await main.loginUser({ email: 'tharukee01@gmail.com', password: 'password123' })).role).toBe('admin');
+  expect((await main.loginUser({ email: 'passenger@example.com', password: 'password123' })).role).toBe('admin');
 });
 test('failed user writes do not grant new roles or append activity', async () => {
   await admin();
@@ -68,7 +68,7 @@ test('reports persist separately, admin replies notify the owner, and other pass
   await passenger();
   expect((await main.getMySupportReports())[0]).toMatchObject({ status: 'Resolved', response: 'The departure has been reviewed.' });
   expect((await main.getNotifications()).notifications.some(n => n.message === 'The departure has been reviewed.')).toBe(true);
-  await main.loginUser({ email: 'tharukee01@gmail.com', password: 'password123' });
+  await main.loginUser({ email: 'passenger@example.com', password: 'password123' });
   expect(await main.getMySupportReports()).toEqual([]);
 });
 test('route/fare updates feed the public catalogue and ticket quotes while preserving issued tickets', async () => {

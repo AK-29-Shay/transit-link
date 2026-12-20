@@ -10,9 +10,9 @@ jest.mock('expo-crypto', () => ({
 
 const getItem = jest.mocked(AsyncStorage.getItem);
 const setItem = jest.mocked(AsyncStorage.setItem);
-const officer = { email: 'officer@transitlink.lk', password: 'OfficerDemo@2026' };
-const primary = { email: 'tharukee01@gmail.com', password: 'password123' };
-const secondary = { email: 'passenger.demo@transitlink.lk', password: 'password123' };
+const officer = { email: 'officer@example.com', password: 'OfficerDemo@2026' };
+const primary = { email: 'passenger@example.com', password: 'password123' };
+const secondary = { email: 'passenger2@example.com', password: 'password123' };
 const registration = { fullName: 'Offline Passenger', email: 'offline@example.com', phone: '0772345678', password: 'LocalPass123' };
 let seed: string;
 
@@ -41,7 +41,7 @@ test('initializes the four demo accounts only once, including overlapping first 
   const stored = await database();
   expect(stored.version).toBe(1);
   expect(stored.users.map((user) => user.email)).toEqual(expect.arrayContaining([
-    'tharukee01@gmail.com', 'passenger.demo@transitlink.lk', 'admin@transitlink.lk', officer.email,
+    'passenger@example.com', 'passenger2@example.com', 'admin@example.com', officer.email,
   ]));
   expect(stored.users).toHaveLength(4);
   expect(setItem.mock.calls.filter(([key]) => key === STORAGE_KEY)).toHaveLength(1);
@@ -50,7 +50,7 @@ test('initializes the four demo accounts only once, including overlapping first 
 test.each([
   [primary.email, primary.password, 'passenger'],
   [secondary.email, secondary.password, 'passenger'],
-  ['admin@transitlink.lk', 'admin123', 'admin'],
+  ['admin@example.com', 'admin123', 'admin'],
   [officer.email, officer.password, 'officer'],
 ])('authenticates the documented local account %s without network requests', async (email, password, role) => {
   const fetchSpy = jest.spyOn(global, 'fetch').mockRejectedValue(new Error('Network unavailable'));
@@ -88,7 +88,7 @@ test('rejects duplicate emails case-insensitively and duplicate non-empty phone 
 
 test('prevents registration with the reserved Officer email', async () => {
   const original = (await database()).users.find((user) => user.role === 'officer');
-  await expect(api.registerUser({ ...registration, email: ' OFFICER@TRANSITLINK.LK ' })).rejects.toThrow(/reserved/i);
+  await expect(api.registerUser({ ...registration, email: ' OFFICER@EXAMPLE.COM ' })).rejects.toThrow(/reserved/i);
   expect((await database()).users.find((user) => user.role === 'officer')).toEqual(original);
   expect(await api.getAuthSession()).toBeNull();
 });

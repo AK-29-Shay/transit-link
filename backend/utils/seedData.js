@@ -19,14 +19,14 @@ const seedDemoData = async ({ reset = false } = {}) => {
     await User.deleteMany({});
   }
 
-  let primary = await User.findOne({ email: 'tharukee01@gmail.com' });
-  let secondary = await User.findOne({ email: 'passenger.demo@transitlink.lk' });
-  let admin = await User.findOne({ email: 'admin@transitlink.lk' });
+  let primary = await User.findOne({ email: 'passenger@example.com' });
+  let secondary = await User.findOne({ email: 'passenger2@example.com' });
+  let admin = await User.findOne({ email: 'admin@example.com' });
 
   if (!primary) {
     primary = await User.create({
-      fullName: 'Tharukee Amasha',
-      email: 'tharukee01@gmail.com',
+      fullName: 'Demo Passenger',
+      email: 'passenger@example.com',
       phone: '+94 71 123 4567',
       password: 'password123',
       role: 'passenger',
@@ -37,8 +37,8 @@ const seedDemoData = async ({ reset = false } = {}) => {
 
   if (!secondary) {
     secondary = await User.create({
-      fullName: 'Kasun Perera',
-      email: 'passenger.demo@transitlink.lk',
+      fullName: 'Second Demo Passenger',
+      email: 'passenger2@example.com',
       phone: '+94 77 555 1212',
       password: 'password123',
       role: 'passenger',
@@ -50,7 +50,7 @@ const seedDemoData = async ({ reset = false } = {}) => {
   if (!admin) {
     admin = await User.create({
       fullName: 'TransitLink Admin',
-      email: 'admin@transitlink.lk',
+      email: 'admin@example.com',
       phone: '+94 11 200 3000',
       password: 'admin123',
       role: 'admin',
@@ -193,9 +193,9 @@ const seedDemoData = async ({ reset = false } = {}) => {
   });
 
   console.log('--- TransitLink seed complete ---');
-  console.log('Primary : tharukee01@gmail.com / password123');
-  console.log('Secondary: passenger.demo@transitlink.lk / password123');
-  console.log('Admin   : admin@transitlink.lk / admin123');
+  console.log('Primary : passenger@example.com / password123');
+  console.log('Secondary: passenger2@example.com / password123');
+  console.log('Admin   : admin@example.com / admin123');
   console.log(`Primary unread notifications (Profile badge): ${unread}`);
 
   return { primary, secondary, admin };

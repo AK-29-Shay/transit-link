@@ -34,10 +34,10 @@ No backend, MongoDB connection, or `EXPO_PUBLIC_API_URL` is required for current
 
 | Role | Email | Password | Landing screen |
 | --- | --- | --- | --- |
-| Passenger | `tharukee01@gmail.com` | `password123` | Home |
-| Passenger | `passenger.demo@transitlink.lk` | `password123` | Home |
-| Admin | `admin@transitlink.lk` | `admin123` | Admin workspace |
-| Transport Officer | `officer@transitlink.lk` | `OfficerDemo@2026` | SmartBus Dashboard |
+| Passenger | `passenger@example.com` | `password123` | Home |
+| Passenger | `passenger2@example.com` | `password123` | Home |
+| Admin | `admin@example.com` | `admin123` | Admin workspace |
+| Transport Officer | `officer@example.com` | `OfficerDemo@2026` | SmartBus Dashboard |
 
 Demo accounts initialize when main account storage is first created. Registration creates passengers. Account data persists between app restarts.
 

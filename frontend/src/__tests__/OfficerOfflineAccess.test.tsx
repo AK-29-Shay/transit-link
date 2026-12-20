@@ -90,11 +90,11 @@ test('registers locally without sending a privileged role and opens Home', async
 
 test('invalid credentials retain entered values without granting dashboard access', async () => {
   mockLogin.mockRejectedValueOnce(new Error('Invalid email/phone or password.'));
-  enter('Email or Phone Number', 'officer@transitlink.lk');
+  enter('Email or Phone Number', 'officer@example.com');
   enter('Password', 'wrong-password');
   await press('Login');
   expect(Alert.alert).toHaveBeenCalledWith('Login failed', 'Invalid email/phone or password.');
-  expect(field('Email or Phone Number').props.value).toBe('officer@transitlink.lk');
+  expect(field('Email or Phone Number').props.value).toBe('officer@example.com');
   expect(field('Password').props.value).toBe('wrong-password');
   expect(mockSave).not.toHaveBeenCalled();
   expect(router.replace).not.toHaveBeenCalled();
@@ -110,7 +110,7 @@ test('requires fields before calling authentication', async () => {
 test('prevents duplicate login submissions while authentication is pending', async () => {
   const pending = deferred<any>();
   mockLogin.mockReturnValueOnce(pending.promise);
-  enter('Email or Phone Number', 'officer@transitlink.lk');
+  enter('Email or Phone Number', 'officer@example.com');
   enter('Password', 'OfficerDemo@2026');
   const submit = control('Login')!.props.onPress;
   act(() => { submit(); submit(); });
@@ -123,7 +123,7 @@ test('prevents duplicate login submissions while authentication is pending', asy
 test('a completed login cannot navigate after the screen unmounts', async () => {
   const pending = deferred<any>();
   mockLogin.mockReturnValueOnce(pending.promise);
-  enter('Email or Phone Number', 'officer@transitlink.lk');
+  enter('Email or Phone Number', 'officer@example.com');
   enter('Password', 'OfficerDemo@2026');
   await press('Login');
   act(() => { screen!.unmount(); });

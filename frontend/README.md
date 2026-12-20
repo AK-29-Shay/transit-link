@@ -25,7 +25,7 @@ The entry point is `expo-router/entry`; pages live in `src/app`. Tabs are Home, 
 | Bus map | Internet for Leaflet and OpenStreetMap |
 | Ticket accounts, tickets, seats, QR verification | Device storage; verification on the same installation |
 
-Profiles and tickets use the same local account and session. Registration, profile updates, account switching, and logout apply throughout the app. Account deletion removes that owner's ticket records. Officer and Admin roles can verify tickets; the admin demo account is `admin@transitlink.lk` / `admin123`.
+Profiles and tickets use the same local account and session. Registration, profile updates, account switching, and logout apply throughout the app. Account deletion removes that owner's ticket records. Officer and Admin roles can verify tickets; the admin demo account is `admin@example.com` / `admin123`.
 
 No backend or API URL is required for the app. Ticket records and seats are local to each installation and never synchronize across devices. Existing MongoDB accounts/tickets are not automatically imported. The retained [legacy backend](../backend/README.md) remains available separately.
 
@@ -33,10 +33,10 @@ No backend or API URL is required for the app. Ticket records and seats are loca
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Passenger | `tharukee01@gmail.com` | `password123` |
-| Passenger | `passenger.demo@transitlink.lk` | `password123` |
-| Admin | `admin@transitlink.lk` | `admin123` |
-| Transport officer | `officer@transitlink.lk` | `OfficerDemo@2026` |
+| Passenger | `passenger@example.com` | `password123` |
+| Passenger | `passenger2@example.com` | `password123` |
+| Admin | `admin@example.com` | `admin123` |
+| Transport officer | `officer@example.com` | `OfficerDemo@2026` |
 
 Accounts initialize only when the local database is missing. Registration creates passengers; login accepts email or phone. Sessions persist until logout or account deletion. Officers open SmartBus Dashboard directly; admins open the Admin workspace; passengers open Home. The Officer tab and alert form reject other roles. Built-in Officer credentials, role, and deletion are protected.
 
@@ -74,7 +74,7 @@ Data does not synchronize across installations. Clearing storage removes it. Rol
 
 ## Officer incidents
 
-Sign in locally as `officer@transitlink.lk`:
+Sign in locally as `officer@example.com`:
 
 1. Read persisted incidents, newest first.
 2. Choose **+ New Alert**, enter Bus ID, Route, Delay Time, and status, then **Create Alert**.
@@ -125,7 +125,7 @@ Shared-account and Officer-metric changes on October 14, 2026 passed TypeScript,
 
 ## Admin workspace
 
-Sign in as `admin@transitlink.lk` / `admin123`. The Admin tab contains Overview, Tickets, Users, Support, Routes & fares, Activity, and Backup. Its service methods enforce admin access as well as the screen guard. Disabled accounts cannot log in; the last active admin and the built-in Officer are protected. Backups exclude active login sessions and include private account/ticket records; validated restore requires confirmation and signs users out.
+Sign in as `admin@example.com` / `admin123`. The Admin tab contains Overview, Tickets, Users, Support, Routes & fares, Activity, and Backup. Its service methods enforce admin access as well as the screen guard. Disabled accounts cannot log in; the last active admin and the built-in Officer are protected. Backups exclude active login sessions and include private account/ticket records; validated restore requires confirmation and signs users out.
 
 See the [Admin guide](../ADMIN.md) for workflows, limitations, and verification.
 

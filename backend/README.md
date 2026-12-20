@@ -13,13 +13,13 @@ This Express server powers online ticket accounts, journey search, bus departure
 
 `USE_MEMORY_DB=true` or `AUTO_SEED=true` initializes the existing demo accounts and notifications. An in-memory database is reset when the server restarts. The initial run may download a MongoDB binary.
 
-Demo login: `tharukee01@gmail.com` / `password123`.
+Demo login: `passenger@example.com` / `password123`.
 
 Run `npm run seed` to reset and repopulate the configured demo database. This command clears the existing demo collections.
 
 ## Routes
 
-This table covers account and notification endpoints. Ticket endpoints are documented in [TICKETING.md](../TICKETING.md#api); seat endpoints are described below. Online QR verification uses the seeded admin account (`admin@transitlink.lk` / `admin123`), available in memory mode or with `AUTO_SEED=true`. Local Officer login does not authorize this API.
+This table covers account and notification endpoints. Ticket endpoints are documented in [TICKETING.md](../TICKETING.md#api); seat endpoints are described below. Online QR verification uses the seeded admin account (`admin@example.com` / `admin123`), available in memory mode or with `AUTO_SEED=true`. Local Officer login does not authorize this API.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ This table covers account and notification endpoints. Ticket endpoints are docum
 
 Profile and notification routes require `Authorization: Bearer <login token>`. Their controllers, models, and middleware retain the existing behavior.
 
-Set EXPO_PUBLIC_API_URL in frontend/.env to this server origin (without /api) for online ticket accounts and booking. Sign in locally as officer@transitlink.lk to use offline Officer CRUD. Online QR verification requires the backend admin account. Offline profile and notification screens do not call this server.
+Set EXPO_PUBLIC_API_URL in frontend/.env to this server origin (without /api) for online ticket accounts and booking. Sign in locally as officer@example.com to use offline Officer CRUD. Online QR verification requires the backend admin account. Offline profile and notification screens do not call this server.
 
 ## Demo ticket journeys
 

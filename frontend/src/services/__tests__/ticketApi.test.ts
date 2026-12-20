@@ -8,8 +8,8 @@ jest.mock('expo-crypto', () => ({
   randomUUID: () => require('crypto').randomUUID(),
   getRandomValues: (bytes: Uint8Array) => { require('crypto').randomFillSync(bytes); return bytes; },
 }));
-const passenger = () => loginTicketAccount('passenger.demo@transitlink.lk', 'password123');
-const admin = () => loginTicketAccount('admin@transitlink.lk', 'admin123');
+const passenger = () => loginTicketAccount('passenger2@example.com', 'password123');
+const admin = () => loginTicketAccount('admin@example.com', 'admin123');
 beforeEach(async () => { jest.restoreAllMocks(); await AsyncStorage.clear(); });
 async function trainQuote(count = 1) {
   const journey = (await loadJourneys()).find(j => j.mode === 'Train')!;
@@ -25,7 +25,7 @@ test('main login supplies the same account and token to tickets without a second
   await AsyncStorage.setItem('@transit_incidents', 'officer-sentinel');
   await AsyncStorage.setItem('@transitlink_online_ticket_session', JSON.stringify({ role: 'admin', token: 'jwt' }));
   expect(await getToken()).toBeNull();
-  const { data: user } = await localApi.loginUser({ email: 'passenger.demo@transitlink.lk', password: 'password123' });
+  const { data: user } = await localApi.loginUser({ email: 'passenger2@example.com', password: 'password123' });
   expect(await getToken()).toBe(user.token);
   expect((await getUserProfile()).data._id).toBe(user._id);
   expect((await localApi.getUserProfile()).data._id).toBe(user._id);
@@ -50,7 +50,7 @@ test('registration normalizes email, persists across sign-in, and never grants a
 
 test('local app logout clears the ticket session without deleting tickets', async () => {
   await localApi.getAuthSession();
-  await localApi.loginUser({ email: 'tharukee01@gmail.com', password: 'password123' });
+  await localApi.loginUser({ email: 'passenger@example.com', password: 'password123' });
   await passenger();
   const ticket = await purchaseQuote((await trainQuote()).id);
   await localApi.clearAuth();
@@ -154,7 +154,7 @@ test('invalid passenger counts, dates, seat selections, and payment methods fail
 
 test.each(['not-json', JSON.stringify({ version: 2 }), JSON.stringify({ version: 1, accounts: [], session: null, trips: [], quotes: [], tickets: [{}] })])('corrupt data is preserved instead of replaced: %s', async raw => {
   await AsyncStorage.setItem(TICKET_STORAGE_KEY, raw);
-  await require('../LocalAppStorage').loginUser({ email: 'passenger.demo@transitlink.lk', password: 'password123' });
+  await require('../LocalAppStorage').loginUser({ email: 'passenger2@example.com', password: 'password123' });
   await expect(loadTickets()).rejects.toThrow(/preserved/);
   expect(await AsyncStorage.getItem(TICKET_STORAGE_KEY)).toBe(raw);
 });
@@ -248,7 +248,7 @@ test('ticket-only accounts migrate with password proof and keep references and Q
 });
 
 test('a matching email with a different password never claims legacy ticket ownership', async () => {
-  await installLegacyAccount('passenger.demo@transitlink.lk', 'DifferentPass123', 'legacy-ticket');
+  await installLegacyAccount('passenger2@example.com', 'DifferentPass123', 'legacy-ticket');
   await passenger();
   expect(await loadTickets()).toEqual([]);
   await expect(loadTicket('legacy-ticket')).rejects.toMatchObject({ response: { status: 404 } });
@@ -261,7 +261,7 @@ test('Officer verifies by QR and full ticket code; either method consumes the sa
   await passenger();
   const first = await purchaseQuote((await trainQuote()).id);
   const second = await purchaseQuote((await trainQuote()).id);
-  await localApi.loginUser({ email: 'officer@transitlink.lk', password: 'OfficerDemo@2026' });
+  await localApi.loginUser({ email: 'officer@example.com', password: 'OfficerDemo@2026' });
   expect((await verifyQR(first.qrPayload!)).eligible).toBe(true);
   expect((await verifyQR(`  ${first.reference.toLowerCase()}  `)).ticket.id).toBe(first.id);
   await redeemQR(first.reference);
