@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Expo / Web / Build outputs
+.expo/
+dist/
+dist-web/
+dist-local-tickets/
+web-build/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,8 +1,36 @@
 # TransitLink
 
-TransitLink is a university transit prototype built with Expo SDK 51, React Native, Expo Router, and AsyncStorage. It includes passenger journeys and tickets, an Admin workspace, and Transport Officer incident management and ticket verification.
+[![CI](https://github.com/AK-29-Shay/transit-link/actions/workflows/ci.yml/badge.svg)](https://github.com/AK-29-Shay/transit-link/actions/workflows/ci.yml)
+[![Expo SDK 51](https://img.shields.io/badge/Expo-SDK_51-000020?logo=expo&logoColor=white)](https://expo.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-0.74-61DAFB?logo=react&logoColor=black)](https://reactnative.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-All account and operational records are stored on the device. The retained Express/MongoDB backend is optional and is not used by the current app. Maps still need internet for Leaflet and OpenStreetMap resources.
+TransitLink is a cross-platform university transit application built with **Expo SDK 51, React Native, Expo Router, TypeScript, and AsyncStorage** — featuring Passenger journey search & QR digital ticketing, an Admin operations workspace, and Transport Officer incident management & ticket verification.
+
+## Problem Statement
+
+Campus commuters, transport officers, and administrators need a single mobile-first experience to search routes, reserve seats, verify digital QR tickets, and log service disruptions without complex infrastructure overhead. TransitLink demonstrates a complete **local-first, role-based** transit workflow across iOS, Android, and Web — paired with a retained Express + MongoDB backend API for online ticketing reference.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    U[Passenger / Admin / Officer] --> ER[Expo Router + Role Guards]
+    ER --> P[Passenger: Search, Fare, Tickets, QR]
+    ER --> A[Admin: Tickets, Users, Support, Routes, Backup]
+    ER --> O[Officer: Incident Alerts & QR Scanner]
+    P --> AS[(AsyncStorage Local Persistence)]
+    A --> AS
+    O --> AS
+    API[Legacy Express + MongoDB API] -. Optional Reference .-> MDB[(MongoDB / Memory DB)]
+```
+
+## Security Notice
+
+- `backend/.env` is excluded by root and backend `.gitignore` rules and must **never** be committed. Copy `backend/.env.example` to `backend/.env` locally when testing the legacy API.
+- Previously tracked environment files were purged from repository history; if running against a shared MongoDB cluster, always rotate credentials and use a fresh strong `JWT_SECRET`.
+
+> All active account and operational records are stored on the device. The retained Express/MongoDB backend is optional and is not used by the current app. Maps require internet for Leaflet and OpenStreetMap resources.
 
 ## Features and roles
 
@@ -123,7 +151,15 @@ npm test -- --silent
 npx expo export --platform android --output-dir dist-local-tickets
 ```
 
-The latest Officer QR/code change on October 14, 2026 passed **255 tests across 19 suites**, TypeScript, and Android JavaScript export. The preceding Admin implementation also passed Android/iOS/web exports. Bundling and mocked camera tests do not replace APK/device testing.
+The latest audit verification (December 2026) passed **255 tests across 19 suites**, strict TypeScript (`tsc --noEmit`), and Expo Web export (`npx expo export --platform web --output-dir dist-web`, 28 files). Automated checks run on every push/PR via GitHub Actions. Bundling and mocked camera tests do not replace APK/device testing.
+
+## Live Demo
+
+- **Web preview:** *(Pending Phase 4 Vercel deployment — run locally with `cd frontend && npx expo start --web`.)*
+
+## Screenshots
+
+Save UI captures inside `docs/screenshots/` and reference them here (e.g. `login.png`, `ticket-qr.png`, `admin-overview.png`, `officer-dashboard.png`).
 
 The retained backend can be tested separately with `npm run test:tickets` from `backend`; it is not required to run the current app.
 
